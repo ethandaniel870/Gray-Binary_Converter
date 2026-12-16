@@ -3,9 +3,9 @@ module test_circuit;
 // Inputs
 reg a_2, a_1, a_0;
 // Output
-wire b_2, b_1, b_0, ovf;
+wire b_2, b_1, b_0, s_2, s_1, s_0, ovf;
 
-main_circuit Test(a_2, a_1, a_0,b_2, b_1, b_0, ovf);
+main_circuit Test(a_2, a_1, a_0,b_2, b_1,b_0,s_2,s_1,s_0,ovf);
 
 initial
 	begin
