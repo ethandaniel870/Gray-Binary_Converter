@@ -1,0 +1,29 @@
+module half_adder (a,b,sum,c_out);
+	output sum, c_out;
+	input a, b;
+	assign sum = a ^ b;   // XOR for sum
+	assign c_out = (a && b); // AND for carry
+endmodule
+
+module full_adder (a,b,c_in,sum,c_out);
+	output sum, c_out;
+	input a,b,c_in;
+	assign sum = a ^ b ^ c_in;  // Formula for sum in full adder
+	assign c_out = (a && b) || (a && c_in) || (b && c_in);
+				    // Formula for carry out in  full adder
+endmodule
+
+module main_circuit (a_2,a_1,a_0,b_2,b_1,b_0,s_2,s_1,s_0,ovf);
+	output b_2,b_1,b_0,s_2,s_1,s_0,ovf;
+	input a_2, a_1, a_0;
+	wire c_1, c_2; // variables for carry values
+// Conversions
+	assign b_2 = a_2; // From truth table
+	assign b_1 = a_2 ^ a_1; // Simplifications and k-map
+	assign b_0 = b_1 ^ a_0; // Boolean algebra
+// Summation portion
+	half_adder HA (a_0, b_0, s_0, c_1); // Add a_0, b_0
+	full_adder FA1 (a_1, b_1, c_1, s_1, c_2); // Add a_1, b_1
+	full_adder FA2 (a_2, b_2, c_2, s_2, ovf); // Add a_2, b_2 and set 
+						  // c_out to the overflow detector
+endmodule
